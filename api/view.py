@@ -450,6 +450,15 @@ def catch_all(path):
             bar_color = "%02x%02x%02x" % (rgb.r, rgb.g, rgb.b)
             break
 
+        # Also match background_color to cover
+        if colors and theme in ["default"]:
+            bg_rgb = colors[0].rgb
+            background_color = "%02x%02x%02x" % (
+                int(bg_rgb.r * 0.45),
+                int(bg_rgb.g * 0.45),
+                int(bg_rgb.b * 0.45),
+            )
+
     # Find artist_name and song_name
     if currently_playing_type == "track":
         artist_name = item["artists"][0]["name"]
